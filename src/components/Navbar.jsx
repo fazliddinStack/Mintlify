@@ -3,7 +3,7 @@ import logo from "../assets/fullicon.svg";
 export default function Navbar() {
   return (
     <div className="navbar">
-      <img src={logo} alt="Logo" />
+      <a href="#"><img src={logo} alt="Logo" /></a>
       <div className="links">
          <ul>
             <li><a href="#">Documentation</a></li>

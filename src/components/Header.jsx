@@ -1,4 +1,5 @@
 import { useState } from "react";
+import headerImg from "../assets/div.rounded-md.png";
 
 const Icon = ({ children }) => (
   <svg
@@ -63,13 +64,13 @@ export default function Header() {
 
   return (
     <div className="header">
-      <h1>The documentation you want, effortlessly</h1>
+      <h1>The documentation <br /> you want, effortlessly</h1>
       <p>
         Meet the modern standard for public facing documentation. Beautiful out
-        of the box, easy to maintain, and optimized for user engagement.
+        of <br /> the box, easy to maintain, and optimized for user engagement.
       </p>
 
-      <div className="links">
+      <div className="headerLinks">
         <a href="#">Get Started</a>
         <a href="#">Documentation</a>
       </div>
@@ -88,6 +89,15 @@ export default function Header() {
           </button>
         ))}
       </div>
+        
+        <div className="headerImg">
+          <img src={headerImg} alt="" width={1000}/>
+        </div>
+
+        <div className="headerBottom">
+          <span>Powering developer experiences from fast growing startups to enterprises.</span>
+          <b><a href="#">Learn More</a></b>
+        </div>
     </div>
   );
 }
