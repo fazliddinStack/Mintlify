@@ -31,13 +31,13 @@ li {
    gap: 28px;
 }
 
-.header{
+.header {
    width: 100%;
    height: 1300px;
    background: #E3FBF0;
 }
 
-.header h1{
+.header h1 {
    font-family: "Inter", sans-serif;
    font-size: 59px;
    font-weight: 400;
@@ -47,7 +47,7 @@ li {
    padding: 67px 0 0 0;
 }
 
-.header p{
+.header p {
    font-family: "Inter", sans-serif;
    font-size: 16px;
    font-weight: 400;
@@ -57,7 +57,7 @@ li {
    padding: 27px 0 0 0;
 }
 
-.headerLinks{
+.headerLinks {
    display: flex;
    align-items: center;
    justify-content: center;
@@ -68,7 +68,7 @@ li {
    font-weight: 400;
 }
 
-.headerLinks a:nth-child(1){
+.headerLinks a:nth-child(1) {
    padding: 11px 30px;
    background: #286167;
    border-radius: 9999px;
@@ -76,7 +76,7 @@ li {
    border: 5px solid #BFDBD8;
 }
 
-.headerLinks a:last-child:hover{
+.headerLinks a:last-child:hover {
    text-decoration: underline;
 }
 
@@ -142,29 +142,220 @@ li {
    }
 }
 
-.headerImg{
+.headerImg {
    display: flex;
    justify-content: center;
    align-items: center;
    margin: 25px 0 96px 0;
 }
 
-.headerBottom{
+.headerBottom {
    display: flex;
-   justify-content: center; 
+   justify-content: center;
    gap: 6px;
 }
 
-.headerBottom span{
+.headerBottom span {
    font-family: "Inter", sans-serif;
    font-size: 16px;
    font-weight: 400;
    color: rgba(15, 79, 87, 0.7);
 }
 
-.headerBottom b{
+.headerBottom b {
    font-family: "Inter", sans-serif;
    font-size: 16px;
    font-weight: 500;
    color: rgba(15, 79, 87, 0.9);
+}
+
+.AboutDoc {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   margin-top: 128px;
+   font-family: "Inter", sans-serif;
+}
+
+.iconText {
+   display: flex;
+   align-items: center;
+   gap: 5px;
+}
+
+.iconText span {
+   font-size: 14px;
+   color: #1F2937;
+}
+
+.AboutDoc h1 {
+   font-weight: 400;
+   font-size: 48px;
+   line-height: 55px;
+   color: #1F2937;
+   text-align: center;
+   max-width: 600px;
+   margin-top: 28px;
+}
+
+.AboutDoc p {
+   font-size: 16px;
+   color: #4B5563;
+   margin-top: 14px;
+}
+
+.AboutDoc {
+   width: 100%;
+   padding: 60px 20px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+/* Icon va text */
+.iconText {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 14px;
+}
+
+/* Main title */
+.AboutDoc h1 {
+   max-width: 650px;
+   text-align: center;
+   font-size: 42px;
+   margin: 20px 0 10px;
+}
+
+.AboutDoc > p {
+   color: #777;
+   font-size: 16px;
+   margin-bottom: 40px;
+}
+
+/* GRID */
+.AboutDoc-grid {
+   width: 100%;
+   max-width: 1100px;
+
+   display: grid;
+   grid-template-columns: repeat(6, 1fr);
+   gap: 10px;
+}
+
+/* Barcha cardlar */
+.AboutDoc-grid > div {
+   background: #f5f5f5;
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: flex-end;
+
+   text-align: center;
+   overflow: hidden;
+   min-width: 0;
+   font-family: "Inter", sans-serif;
+}
+
+/* Yuqoridagi 2 ta card */
+.top1,
+.top2 {
+   grid-column: span 3;
+   height: 304px;
+   border-top-left-radius: 40px;
+   border-bottom-left-radius: 20px;
+   border-bottom-right-radius: 20px;
+}
+
+.top2 {
+   border-top-left-radius: 20px;
+   border-top-right-radius: 40px;
+}
+
+.top1 {
+   border-top-right-radius: 20px;
+}
+
+/* Pastdagi 3 ta card */
+.bottom1,
+.bottom2,
+.bottom3 {
+   grid-column: span 2;
+   height: 352px;
+}
+
+.bottom1 {
+   border-radius: 20px 20px 20px 40px;
+}
+
+.bottom2 {
+   border-radius: 20px;
+}
+
+.bottom3 {
+   border-radius: 20px 20px 40px 20px;
+}
+
+/* Rasm wrapper */
+.img-wrapper {
+   position: relative;
+   width: 100%;
+   height: 220px;
+   margin-bottom: 10px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+/* Rasm */
+.img-wrapper img {
+   width: 95%;
+   height: 100%;
+   object-fit: contain;
+}
+
+/* Gradient */
+.img-wrapper::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+
+   background: linear-gradient(to top,
+         #f5f5f5 0%,
+         rgba(245, 245, 245, 0.4) 50%,
+         transparent 100%);
+
+   pointer-events: none;
+}
+
+/* Card title */
+.AboutDoc-grid p:first-of-type {
+   font-size: 14px;
+   color: #000;
+   margin: 5px 0 10px;
+}
+
+/* Card description */
+.AboutDoc-grid p:last-of-type {
+   font-size: 12px;
+   line-height: 1.5;
+   color: #777;
+}
+
+.bottom1 img {
+   width: 100%;
+   height: 300px;
+}
+
+.bottom2 img {
+   width: 100%;
+   height: 300px;
+}
+
+.bottom3 img {
+   width: 100%;
+   height: 400px;
 }

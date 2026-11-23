@@ -1,7 +1,6 @@
-import Header from "./components/Header";
-import Navbar from "./components/Navbar";
-import AboutDoc from "./components/Sections/AboutDoc"
-import "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+import Header from "./components/Header.jsx";
+import Navbar from "./components/Navbar.jsx";
+import AboutDoc from "./Sections/AboutDoc.jsx"
 import "./main.css"
 
 export default function App() {
