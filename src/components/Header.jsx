@@ -10,6 +10,7 @@ const Icon = ({ children }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    className="size-4 shrink-0"
   >
     {children}
   </svg>
@@ -59,29 +60,48 @@ const tabs = [
   },
 ];
 
+const tabBase =
+  "flex items-center justify-center gap-2 rounded-[30px] border-0 px-4 py-2 text-[14px] whitespace-nowrap cursor-pointer transition " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10b981]";
+const tabActive = "bg-white text-[#0F4F57] shadow-[0_1px_3px_rgba(0,0,0,0.08)]";
+const tabIdle =
+  "bg-transparent text-[#4a5a60] hover:bg-white/30 hover:text-[#0f1f24]";
+
 export default function Header() {
   const [active, setActive] = useState("guides");
 
   return (
-    <div className="header">
-      <h1>The documentation <br /> you want, effortlessly</h1>
-      <p>
+    <div className="h-325 w-full bg-[#E3FBF0] font-sans">
+      <h1 className="pt-16.75 text-center text-[59px] leading-16 font-normal text-[#0F4F57]">
+        The documentation <br /> you want, effortlessly
+      </h1>
+      <p className="pt-6.75 text-center text-base leading-8 font-normal text-[#0F4F57]">
         Meet the modern standard for public facing documentation. Beautiful out
         of <br /> the box, easy to maintain, and optimized for user engagement.
       </p>
 
-      <div className="headerLinks">
-        <a href="#">Get Started</a>
-        <a href="#">Documentation</a>
+      <div className="mt-8 flex items-center justify-center gap-10 text-base font-normal">
+        <a
+          href="#"
+          className="rounded-full border-[5px] border-[#BFDBD8] bg-[#286167] px-7.5 py-2.75 text-white"
+        >
+          Get Started
+        </a>
+        <a href="#" className="text-[#0F4F57] hover:underline">
+          Documentation
+        </a>
       </div>
 
-      <div className="tabs" role="tablist">
+      <div
+        role="tablist"
+        className="mx-auto mt-15 flex w-125 items-center justify-center gap-1 rounded-[30px] border-2 border-[#28616714] bg-emerald-500/10 p-1.5 text-[14px] font-normal max-[560px]:max-w-full max-[560px]:overflow-x-auto"
+      >
         {tabs.map((tab) => (
           <button
             key={tab.id}
             role="tab"
             aria-selected={active === tab.id}
-            className={`tab ${active === tab.id ? "active" : ""}`}
+            className={`${tabBase} ${active === tab.id ? tabActive : tabIdle}`}
             onClick={() => setActive(tab.id)}
           >
             {tab.icon}
@@ -89,15 +109,22 @@ export default function Header() {
           </button>
         ))}
       </div>
-        
-        <div className="headerImg">
-          <img src={headerImg} alt="" width={1000}/>
-        </div>
 
-        <div className="headerBottom">
-          <span>Powering developer experiences from fast growing startups to enterprises.</span>
-          <b><a href="#">Learn More</a></b>
-        </div>
+      <div className="mt-6.25 mb-24 flex items-center justify-center">
+        <img src={headerImg} alt="" width={1000} />
+      </div>
+
+      <div className="flex justify-center gap-1.5">
+        <span className="text-base font-normal text-[#0F4F57]/70">
+          Powering developer experiences from fast growing startups to
+          enterprises.
+        </span>
+        <b className="text-base font-medium text-[#0F4F57]/90">
+          <a href="#" className="text-[#0F4F57]">
+            Learn More
+          </a>
+        </b>
+      </div>
     </div>
   );
 }
