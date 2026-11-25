@@ -83,7 +83,7 @@ export default function Header() {
       <div className="mt-8 flex items-center justify-center gap-10 text-base font-normal">
         <a
           href="#"
-          className="rounded-full border-[5px] border-[#BFDBD8] bg-[#286167] px-7.5 py-2.75 text-white"
+          className="rounded-full border-[5px] border-[#BFDBD8] bg-[#286167] px-7.5 py-2.75 text-white transition-all hover:bg-[#0F4F57]"
         >
           Get Started
         </a>
