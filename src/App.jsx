@@ -4,6 +4,8 @@ import AboutDoc from "./components/AboutDoc.jsx"
 import "./main.css"
 import Chat from "./components/Chat.jsx";
 import Testimonials from "./components/Testimonials.jsx"
+import Documentation from "./components/Documentation.jsx"
+import Footer from "./components/Footer.jsx"
 
 export default function App() {
   return (
@@ -13,6 +15,8 @@ export default function App() {
       <AboutDoc/>
       <Chat/>
       <Testimonials/>
+      <Documentation/>
+      <Footer/>
     </>
   );
 }
