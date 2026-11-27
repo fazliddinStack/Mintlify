@@ -61,7 +61,7 @@ const tabs = [
 ];
 
 const tabBase =
-  "flex items-center justify-center gap-2 rounded-[30px] border-0 px-4 py-2 text-[14px] whitespace-nowrap cursor-pointer transition " +
+  "flex items-center justify-center gap-2 rounded-[30px] border-0 px-3 sm:px-4 py-2 text-[14px] whitespace-nowrap cursor-pointer transition " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10b981]";
 const tabActive = "bg-white text-[#0F4F57] shadow-[0_1px_3px_rgba(0,0,0,0.08)]";
 const tabIdle =
@@ -71,16 +71,18 @@ export default function Header() {
   const [active, setActive] = useState("guides");
 
   return (
-    <div className="h-325 w-full bg-[#E3FBF0] font-sans">
-      <h1 className="pt-16.75 text-center text-[59px] leading-16 font-normal text-[#0F4F57]">
-        The documentation <br /> you want, effortlessly
+    <div className="w-full bg-[#E3FBF0] px-4 pb-16 font-sans sm:px-6 md:pb-24">
+      <h1 className="pt-10 text-center text-[34px] leading-10 font-normal text-[#0F4F57] sm:text-5xl sm:leading-13 md:pt-16.75 md:text-[59px] md:leading-16">
+        The documentation <br className="hidden sm:block" /> you want,
+        effortlessly
       </h1>
-      <p className="pt-6.75 text-center text-base leading-8 font-normal text-[#0F4F57]">
+      <p className="mx-auto max-w-2xl pt-5 text-center text-base leading-7 font-normal text-[#0F4F57] md:pt-6.75 md:leading-8">
         Meet the modern standard for public facing documentation. Beautiful out
-        of <br /> the box, easy to maintain, and optimized for user engagement.
+        of <br className="hidden md:block" /> the box, easy to maintain, and
+        optimized for user engagement.
       </p>
 
-      <div className="mt-8 flex items-center justify-center gap-10 text-base font-normal">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-base font-normal sm:gap-10">
         <a
           href="#"
           className="rounded-full border-[5px] border-[#BFDBD8] bg-[#286167] px-7.5 py-2.75 text-white transition-all hover:bg-[#0F4F57]"
@@ -92,29 +94,36 @@ export default function Header() {
         </a>
       </div>
 
-      <div
-        role="tablist"
-        className="mx-auto mt-15 flex w-125 items-center justify-center gap-1 rounded-[30px] border-2 border-[#28616714] bg-emerald-500/10 p-1.5 text-[14px] font-normal max-[560px]:max-w-full max-[560px]:overflow-x-auto"
-      >
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            role="tab"
-            aria-selected={active === tab.id}
-            className={`${tabBase} ${active === tab.id ? tabActive : tabIdle}`}
-            onClick={() => setActive(tab.id)}
-          >
-            {tab.icon}
-            {tab.label}
-          </button>
-        ))}
+      {/* Tabs: ekranga sig'masa gorizontal scroll */}
+      <div className="mt-10 flex justify-center md:mt-15">
+        <div
+          role="tablist"
+          className="flex w-full max-w-125 items-center gap-1 overflow-x-auto rounded-[30px] border-2 border-[#28616714] bg-emerald-500/10 p-1.5 text-[14px] font-normal sm:justify-center"
+        >
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              role="tab"
+              aria-selected={active === tab.id}
+              className={`${tabBase} ${active === tab.id ? tabActive : tabIdle}`}
+              onClick={() => setActive(tab.id)}
+            >
+              {tab.icon}
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-6.25 mb-24 flex items-center justify-center">
-        <img src={headerImg} alt="" width={1000} />
+      <div className="mt-6.25 mb-12 flex items-center justify-center md:mb-24">
+        <img
+          src={headerImg}
+          alt=""
+          className="h-auto w-full max-w-250"
+        />
       </div>
 
-      <div className="flex justify-center gap-1.5">
+      <div className="flex flex-col items-center justify-center gap-1.5 text-center sm:flex-row">
         <span className="text-base font-normal text-[#0F4F57]/70">
           Powering developer experiences from fast growing startups to
           enterprises.

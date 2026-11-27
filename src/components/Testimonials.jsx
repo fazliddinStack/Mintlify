@@ -87,18 +87,21 @@ export default function WallOfLove() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="mx-auto flex w-full flex-col items-center px-6 py-24">
+    <section className="mx-auto flex w-full flex-col items-center px-4 py-16 sm:px-6 md:py-24">
       <h6 className="flex items-center gap-1.5 text-[12px] text-[#1F2937]">
         <Heart size={12} fill="currentColor" /> <span>Wall of love</span>
       </h6>
-      <h1 className="mt-5 text-5xl text-[#1F2937]">Built to impress</h1>
-      <p className="mt-4 text-[14px] text-[#4B5563]">
+      <h1 className="mt-5 text-center text-3xl text-[#1F2937] sm:text-4xl md:text-5xl">
+        Built to impress
+      </h1>
+      <p className="mt-4 text-center text-[14px] text-[#4B5563]">
         Why leading companies build with your product
       </p>
 
+      {/* Mobil: 1 ustun, sm+: 3 ustun */}
       <div
-        className={`relative mt-16 w-full max-w-150 overflow-hidden transition-all duration-500 ${
-          open ? "max-h-[2000px]" : "max-h-160"
+        className={`relative mt-10 w-full max-w-md overflow-hidden transition-all duration-500 sm:max-w-150 md:mt-16 ${
+          open ? "max-h-[4000px]" : "max-h-160"
         }`}
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

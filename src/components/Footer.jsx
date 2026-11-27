@@ -48,8 +48,6 @@ const themes = [
   { id: "dark", label: "Dark", Icon: Moon },
 ];
 
-
-
 export default function Footer() {
   const [theme, setTheme] = useState("system");
 
@@ -69,79 +67,79 @@ export default function Footer() {
   };
 
   return (
-      <div className="flex justify-center items-center mt-36">
-        <footer className="bg-white px-16 pt-24 text-sm text-slate-900 dark:bg-slate-950 dark:text-slate-100 w-6xl rounded-t-2xl">
-          <div className="mx-auto max-w-250">
-            <div className="grid grid-cols-[1fr_auto_auto] gap-x-35">
-              <div className="flex flex-col justify-between">
-                <div className="flex items-center gap-2 text-xl font-bold">
-                  <img
-                    src={logo}
-                    alt="Logo"
-                    className="cursor-pointer"
-                    onClick={scrollToTop}
-                  />
-                </div>
-                <div className="mt-24 flex items-center text-slate-500 dark:text-slate-400">
-                  {socials.map(({ label, Icon }, i) => (
-                    <a
-                      key={label}
-                      href="#"
-                      aria-label={label}
-                      className={`px-3 first:pl-0 hover:text-slate-900 dark:hover:text-white ${i ? "border-l border-slate-200 dark:border-slate-800" : ""}`}
-                    >
-                      <Icon size={18} />
-                    </a>
-                  ))}
-                </div>
+    <div className="mt-20 flex items-center justify-center px-0 md:mt-36 md:px-4">
+      <footer className="w-full max-w-6xl rounded-t-2xl bg-white px-6 pt-16 text-sm text-slate-900 md:px-16 md:pt-24 dark:bg-slate-950 dark:text-slate-100">
+        <div className="mx-auto max-w-250">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1fr_auto_auto] md:gap-x-35">
+            <div className="col-span-2 flex flex-col justify-between md:col-span-1">
+              <div className="flex items-center gap-2 text-xl font-bold">
+                <img
+                  src={logo}
+                  alt="Logo"
+                  className="cursor-pointer"
+                  onClick={scrollToTop}
+                />
               </div>
-
-              {Object.entries(columns).map(([title, links]) => (
-                <nav key={title} className="min-w-42.5">
-                  <h3 className="mb-6 text-[15px]">{title}</h3>
-                  <ul className="space-y-5">
-                    {links.map((l) => (
-                      <li key={l}>
-                        <a
-                          href="#"
-                          className="text-[15px] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                        >
-                          {l}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              ))}
-            </div>
-
-            <div className="mt-20 grid grid-cols-3 items-center border-t border-slate-200 py-8 dark:border-slate-800">
-              <a
-                href="#"
-                className="flex w-fit items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 dark:border-slate-800"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
-                All systems normal
-              </a>
-              <p className="text-center text-slate-500 dark:text-slate-400">
-                © 2023 Mintlify, Inc.
-              </p>
-              <div className="flex justify-end gap-5 text-slate-500 dark:text-slate-400">
-                {themes.map(({ id, label, Icon }) => (
-                  <button
-                    key={id}
-                    onClick={() => pick(id)}
+              <div className="mt-8 flex items-center text-slate-500 md:mt-24 dark:text-slate-400">
+                {socials.map(({ label, Icon }, i) => (
+                  <a
+                    key={label}
+                    href="#"
                     aria-label={label}
-                    aria-pressed={theme === id}
-                    className="hover:text-slate-900 aria-pressed:text-slate-900 dark:hover:text-white dark:aria-pressed:text-white"
+                    className={`px-3 first:pl-0 hover:text-slate-900 dark:hover:text-white ${i ? "border-l border-slate-200 dark:border-slate-800" : ""}`}
                   >
                     <Icon size={18} />
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
+
+            {Object.entries(columns).map(([title, links]) => (
+              <nav key={title} className="md:min-w-42.5">
+                <h3 className="mb-6 text-[15px]">{title}</h3>
+                <ul className="space-y-5">
+                  {links.map((l) => (
+                    <li key={l}>
+                      <a
+                        href="#"
+                        className="text-[15px] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      >
+                        {l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
-        </footer>
-      </div>
+
+          <div className="mt-12 grid grid-cols-1 items-center gap-5 border-t border-slate-200 py-8 sm:grid-cols-3 md:mt-20 dark:border-slate-800">
+            <a
+              href="#"
+              className="mx-auto flex w-fit items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 sm:mx-0 dark:border-slate-800"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+              All systems normal
+            </a>
+            <p className="order-last text-center text-slate-500 sm:order-0 dark:text-slate-400">
+              © 2023 Mintlify, Inc.
+            </p>
+            <div className="flex justify-center gap-5 text-slate-500 sm:justify-end dark:text-slate-400">
+              {themes.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => pick(id)}
+                  aria-label={label}
+                  aria-pressed={theme === id}
+                  className="hover:text-slate-900 aria-pressed:text-slate-900 dark:hover:text-white dark:aria-pressed:text-white"
+                >
+                  <Icon size={18} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
